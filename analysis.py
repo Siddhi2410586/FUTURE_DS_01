@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 print("=== FUTURE_DS_01: Business Sales Performance Analytics ===\n")
 
 df = pd.read_csv('sales_data_sample.csv')
-df['ORDERDATE'] = pd.to_datetime(df['ORDERDATE'])
+df['ORDERDATE'] = pd.to_datetime(df['ORDERDATE'], dayfirst=True, errors='coerce')
 print("Data Loaded:", df.shape)
 
 monthly_revenue = df.groupby(df['ORDERDATE'].dt.to_period('M'))['SALES'].sum()
